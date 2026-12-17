@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "gcn_L16",
+  "model": "gcn",
+  "use_bn": false,
+  "num_layers": 16,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 27.840002059936523,
+  "val_std": 1.0658334493637085,
+  "test_mean": 21.690000534057617,
+  "test_std": 0.9689057469367981,
+  "test_accs": [
+    20.9,
+    22.1,
+    21.6,
+    21.2,
+    22.4,
+    22.9,
+    20.6,
+    22.2,
+    22.9,
+    20.1
+  ],
+  "elapsed_sec": 55.1
+}

@@ -1,0 +1,24 @@
+{
+  "model": "sage",
+  "seed": 0,
+  "hidden_dim": 256,
+  "epochs": 20,
+  "K": null,
+  "precompute_time_sec": 0.0,
+  "mean_epoch_time_sec": 35.109,
+  "total_time_sec": 1283.16,
+  "peak_gpu_mem_gb": 4.91,
+  "train_acc": 93.7858,
+  "val_acc": 92.1395,
+  "test_acc": 79.7265,
+  "cs_time_sec": 0.05,
+  "cs_train_acc": 97.0709,
+  "cs_val_acc": 92.142,
+  "cs_test_acc": 80.6491,
+  "cs_cfg": {
+    "correction_alpha": 0.979,
+    "smoothing_alpha": 0.756,
+    "autoscale": true,
+    "scale": 1.0
+  }
+}

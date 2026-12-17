@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "dual_full_k15",
+  "model": "dual_graph",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 15,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 68.54000091552734,
+  "val_std": 0.42216524481773376,
+  "test_mean": 67.85001373291016,
+  "test_std": 0.6737133860588074,
+  "test_accs": [
+    67.7,
+    69.1,
+    67.2,
+    67.2,
+    68.4,
+    67.0,
+    67.4,
+    67.9,
+    68.4,
+    68.2
+  ],
+  "elapsed_sec": 14.67
+}

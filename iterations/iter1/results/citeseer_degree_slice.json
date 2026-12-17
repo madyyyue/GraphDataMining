@@ -1,0 +1,94 @@
+{
+  "mlp": {
+    "val_mean": 58.94,
+    "val_std": 0.62,
+    "test_mean": 60.12,
+    "test_std": 0.69,
+    "slices": {
+      "isolated_deg0": {
+        "n": 12,
+        "mean": 64.17,
+        "std": 4.03
+      },
+      "leaf_deg1": {
+        "n": 367,
+        "mean": 54.41,
+        "std": 0.56
+      },
+      "connected_deg2p": {
+        "n": 621,
+        "mean": 63.41,
+        "std": 1.07
+      }
+    }
+  },
+  "gcn_nobn": {
+    "val_mean": 72.8,
+    "val_std": 0.63,
+    "test_mean": 71.83,
+    "test_std": 0.31,
+    "slices": {
+      "isolated_deg0": {
+        "n": 12,
+        "mean": 58.33,
+        "std": 0.0
+      },
+      "leaf_deg1": {
+        "n": 367,
+        "mean": 66.62,
+        "std": 0.86
+      },
+      "connected_deg2p": {
+        "n": 621,
+        "mean": 75.17,
+        "std": 0.21
+      }
+    }
+  },
+  "gat": {
+    "val_mean": 73.44,
+    "val_std": 0.82,
+    "test_mean": 71.61,
+    "test_std": 1.0,
+    "slices": {
+      "isolated_deg0": {
+        "n": 12,
+        "mean": 58.33,
+        "std": 0.0
+      },
+      "leaf_deg1": {
+        "n": 367,
+        "mean": 66.7,
+        "std": 1.44
+      },
+      "connected_deg2p": {
+        "n": 621,
+        "mean": 74.77,
+        "std": 0.96
+      }
+    }
+  },
+  "dual_knn": {
+    "val_mean": 72.42,
+    "val_std": 1.0,
+    "test_mean": 71.46,
+    "test_std": 0.59,
+    "slices": {
+      "isolated_deg0": {
+        "n": 12,
+        "mean": 58.33,
+        "std": 0.0
+      },
+      "leaf_deg1": {
+        "n": 367,
+        "mean": 67.03,
+        "std": 1.26
+      },
+      "connected_deg2p": {
+        "n": 621,
+        "mean": 74.33,
+        "std": 0.81
+      }
+    }
+  }
+}

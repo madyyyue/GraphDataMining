@@ -1,0 +1,31 @@
+{
+  "dataset": "Cora",
+  "tag": "gcn_L2",
+  "model": "gcn",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 80.4800033569336,
+  "val_std": 0.36757612228393555,
+  "test_mean": 81.3499984741211,
+  "test_std": 0.43011778593063354,
+  "test_accs": [
+    81.6,
+    80.8,
+    81.6,
+    81.9,
+    81.5,
+    81.6,
+    81.3,
+    80.7,
+    80.8,
+    81.7
+  ],
+  "elapsed_sec": 11.57
+}

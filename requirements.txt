@@ -1,0 +1,17 @@
+# Verified PyTorch & PyG compiled extensions (install first via index URLs, see README.md):
+#   torch==2.5.1+cu121
+#   pyg-lib==0.4.0+pt25cu121
+#   torch-scatter==2.1.2+pt25cu121
+#   torch-sparse==0.6.18+pt25cu121
+#   torch-cluster==1.6.3+pt25cu121
+
+torch-geometric==2.8.1
+ogb==1.3.6
+networkx>=3.2
+python-louvain==0.16
+scikit-learn>=1.5
+scipy>=1.13
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+tqdm>=4.66

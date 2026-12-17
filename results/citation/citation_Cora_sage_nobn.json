@@ -1,0 +1,31 @@
+{
+  "dataset": "Cora",
+  "tag": "sage_nobn",
+  "model": "sage",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 79.02000427246094,
+  "val_std": 0.4756297171115875,
+  "test_mean": 79.93000793457031,
+  "test_std": 0.7789595127105713,
+  "test_accs": [
+    79.6,
+    80.7,
+    79.7,
+    79.2,
+    80.7,
+    78.3,
+    80.3,
+    79.9,
+    80.1,
+    80.8
+  ],
+  "elapsed_sec": 11.1
+}

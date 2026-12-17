@@ -1,0 +1,31 @@
+{
+  "dataset": "Cora",
+  "tag": "gat",
+  "model": "gat",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 81.96000671386719,
+  "val_std": 0.5872735977172852,
+  "test_mean": 83.02000427246094,
+  "test_std": 0.5921692252159119,
+  "test_accs": [
+    82.8,
+    82.7,
+    82.7,
+    83.3,
+    82.5,
+    83.4,
+    83.7,
+    81.9,
+    83.7,
+    83.5
+  ],
+  "elapsed_sec": 17.51
+}

@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "gcn_struct",
+  "model": "gcn_struct",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 68.04000091552734,
+  "val_std": 0.7471426129341125,
+  "test_mean": 66.91999816894531,
+  "test_std": 1.296834945678711,
+  "test_accs": [
+    66.1,
+    66.3,
+    65.6,
+    66.5,
+    69.6,
+    67.0,
+    66.8,
+    68.9,
+    66.2,
+    66.2
+  ],
+  "elapsed_sec": 14.79
+}

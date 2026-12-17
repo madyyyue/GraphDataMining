@@ -1,0 +1,24 @@
+{
+  "model": "cluster_gcn",
+  "seed": 3,
+  "hidden_dim": 256,
+  "epochs": 30,
+  "K": null,
+  "precompute_time_sec": 12.27,
+  "mean_epoch_time_sec": 3.191,
+  "total_time_sec": 309.34,
+  "peak_gpu_mem_gb": 2.77,
+  "train_acc": 92.0306,
+  "val_acc": 91.107,
+  "test_acc": 78.3434,
+  "cs_time_sec": 0.05,
+  "cs_train_acc": 96.9224,
+  "cs_val_acc": 91.4605,
+  "cs_test_acc": 79.7843,
+  "cs_cfg": {
+    "correction_alpha": 0.979,
+    "smoothing_alpha": 0.756,
+    "autoscale": true,
+    "scale": 1.0
+  }
+}

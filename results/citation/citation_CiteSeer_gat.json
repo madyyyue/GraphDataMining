@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "gat",
+  "model": "gat",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 73.44000244140625,
+  "val_std": 0.8154070973396301,
+  "test_mean": 71.61000061035156,
+  "test_std": 0.999384880065918,
+  "test_accs": [
+    69.9,
+    70.5,
+    71.1,
+    72.6,
+    71.4,
+    72.5,
+    71.8,
+    73.1,
+    72.1,
+    71.1
+  ],
+  "elapsed_sec": 14.39
+}

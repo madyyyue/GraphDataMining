@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "sage_bn",
+  "model": "sage",
+  "use_bn": true,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 66.91999816894531,
+  "val_std": 0.7375648021697998,
+  "test_mean": 65.95999908447266,
+  "test_std": 0.8058123588562012,
+  "test_accs": [
+    65.7,
+    65.8,
+    65.0,
+    64.9,
+    65.3,
+    66.2,
+    67.5,
+    66.1,
+    66.8,
+    66.3
+  ],
+  "elapsed_sec": 10.23
+}

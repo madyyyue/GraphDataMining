@@ -1,0 +1,31 @@
+{
+  "dataset": "Cora",
+  "tag": "dual_knn_only",
+  "model": "dual_graph",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": false,
+  "num_seeds": 10,
+  "val_mean": 81.62000274658203,
+  "val_std": 0.4366539716720581,
+  "test_mean": 82.15000915527344,
+  "test_std": 0.6150884628295898,
+  "test_accs": [
+    81.3,
+    81.8,
+    83.3,
+    81.8,
+    82.7,
+    82.9,
+    82.1,
+    81.9,
+    81.8,
+    81.9
+  ],
+  "elapsed_sec": 24.69
+}

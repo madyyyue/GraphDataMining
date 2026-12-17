@@ -1,0 +1,36 @@
+{
+  "dataset": "Cora",
+  "tag": "ppr_K2",
+  "model": "ppr_gnn",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 2,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 80.04000091552734,
+  "val_std": 0.6586193442344666,
+  "test_mean": 81.52999877929688,
+  "test_std": 0.7631099224090576,
+  "test_accs": [
+    80.0,
+    81.3,
+    80.9,
+    81.4,
+    81.7,
+    81.6,
+    82.0,
+    82.7,
+    82.4,
+    81.3
+  ],
+  "elapsed_sec": 11.29,
+  "mean_hop_weights": [
+    0.6395816713571548,
+    0.6344233155250549,
+    1.329405391216278
+  ]
+}

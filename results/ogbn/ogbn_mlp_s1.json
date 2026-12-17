@@ -1,0 +1,24 @@
+{
+  "model": "mlp",
+  "seed": 1,
+  "hidden_dim": 256,
+  "epochs": 30,
+  "K": null,
+  "precompute_time_sec": 0.0,
+  "mean_epoch_time_sec": 3.729,
+  "total_time_sec": 245.87,
+  "peak_gpu_mem_gb": 0.04,
+  "train_acc": 74.8697,
+  "val_acc": 72.8302,
+  "test_acc": 58.7953,
+  "cs_time_sec": 0.06,
+  "cs_train_acc": 95.482,
+  "cs_val_acc": 91.2621,
+  "cs_test_acc": 83.4553,
+  "cs_cfg": {
+    "correction_alpha": 1.0,
+    "smoothing_alpha": 0.8,
+    "autoscale": false,
+    "scale": 20.0
+  }
+}

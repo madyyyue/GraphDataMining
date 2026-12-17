@@ -1,0 +1,36 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "ppr_K2",
+  "model": "ppr_gnn",
+  "use_bn": false,
+  "num_layers": 2,
+  "hidden_dim": 64,
+  "K": 2,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 72.18000030517578,
+  "val_std": 0.5370707511901855,
+  "test_mean": 70.33000183105469,
+  "test_std": 0.8590038418769836,
+  "test_accs": [
+    70.1,
+    71.4,
+    70.6,
+    71.3,
+    70.7,
+    70.0,
+    69.7,
+    69.5,
+    68.8,
+    71.2
+  ],
+  "elapsed_sec": 7.22,
+  "mean_hop_weights": [
+    0.7592467665672302,
+    0.7140208095312118,
+    1.4134978890419005
+  ]
+}

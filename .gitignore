@@ -1,0 +1,29 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+*.egg-info/
+
+# Virtual environments & offline wheels
+venv/
+.venv/
+whl/
+
+# Datasets (downloaded automatically or via OGB_DATA_ROOT)
+data/
+
+# Large model probability tensors, logs, and temporary previews
+*.pt
+*.pth
+*.ckpt
+*.log
+*.zip
+ppt_preview/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,31 @@
+{
+  "dataset": "CiteSeer",
+  "tag": "gcn_L8",
+  "model": "gcn",
+  "use_bn": false,
+  "num_layers": 8,
+  "hidden_dim": 64,
+  "K": 10,
+  "alpha": 0.1,
+  "prop_dropout": 0.2,
+  "knn_k": 10,
+  "use_struct_feats": true,
+  "num_seeds": 10,
+  "val_mean": 44.86000061035156,
+  "val_std": 12.210396766662598,
+  "test_mean": 41.3900032043457,
+  "test_std": 14.223334312438965,
+  "test_accs": [
+    46.9,
+    20.5,
+    56.8,
+    51.5,
+    22.4,
+    50.5,
+    22.5,
+    41.4,
+    46.2,
+    55.2
+  ],
+  "elapsed_sec": 26.46
+}

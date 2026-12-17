@@ -1,0 +1,54 @@
+{
+  "Cora": {
+    "gcn_pr_deg": {
+      "val_mean": 79.88,
+      "val_std": 0.42,
+      "test_mean": 80.9,
+      "test_std": 0.72
+    },
+    "dual_pr_deg": {
+      "val_mean": 81.58,
+      "val_std": 0.38,
+      "test_mean": 81.46,
+      "test_std": 0.53
+    },
+    "gcn_comm_mean": {
+      "val_mean": 80.2,
+      "val_std": 0.27,
+      "test_mean": 80.74,
+      "test_std": 0.5
+    },
+    "dual_comm_mean": {
+      "val_mean": 82.12,
+      "val_std": 0.53,
+      "test_mean": 81.7,
+      "test_std": 0.27
+    }
+  },
+  "CiteSeer": {
+    "gcn_pr_deg": {
+      "val_mean": 69.92,
+      "val_std": 0.21,
+      "test_mean": 67.11,
+      "test_std": 0.6
+    },
+    "dual_pr_deg": {
+      "val_mean": 70.7,
+      "val_std": 0.56,
+      "test_mean": 68.96,
+      "test_std": 0.53
+    },
+    "gcn_comm_mean": {
+      "val_mean": 70.1,
+      "val_std": 0.32,
+      "test_mean": 66.99,
+      "test_std": 0.66
+    },
+    "dual_comm_mean": {
+      "val_mean": 71.14,
+      "val_std": 0.75,
+      "test_mean": 69.23,
+      "test_std": 1.02
+    }
+  }
+}

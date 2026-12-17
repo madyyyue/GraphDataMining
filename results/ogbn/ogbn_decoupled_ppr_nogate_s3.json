@@ -1,0 +1,24 @@
+{
+  "model": "decoupled_ppr_nogate",
+  "seed": 3,
+  "hidden_dim": 256,
+  "epochs": 30,
+  "K": 10,
+  "precompute_time_sec": 109.63,
+  "mean_epoch_time_sec": 0.571,
+  "total_time_sec": 159.23,
+  "peak_gpu_mem_gb": 2.04,
+  "train_acc": 94.4384,
+  "val_acc": 92.4192,
+  "test_acc": 76.3677,
+  "cs_time_sec": 0.05,
+  "cs_train_acc": 97.0964,
+  "cs_val_acc": 92.4879,
+  "cs_test_acc": 78.3876,
+  "cs_cfg": {
+    "correction_alpha": 0.979,
+    "smoothing_alpha": 0.756,
+    "autoscale": true,
+    "scale": 1.0
+  }
+}
