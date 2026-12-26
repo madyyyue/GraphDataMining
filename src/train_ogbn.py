@@ -186,12 +186,20 @@ def main(args):
     elif args.model in ("mlp", "decoupled_ppr", "decoupled_ppr_nogate"):
         if args.model.startswith("decoupled_ppr"):
             t0 = time.time()
-            hop_feats = precompute_ppr_features(data.x, data.edge_index, data.num_nodes, K=args.K)
+            hop_feats = precompute_ppr_features(
+                data.x, data.edge_index, data.num_nodes,
+                K=args.K, prop_mode=args.prop_mode, l2_norm=args.l2_norm,
+            )
             precompute_time = time.time() - t0
-            print(f"[{args.model} s={args.seed}] Precomputed {args.K+1} hops on CPU in {precompute_time:.1f}s", flush=True)
+            in_dim = hop_feats[0].size(1)
+            print(
+                f"[{args.model} s={args.seed} mode={args.prop_mode} l2={args.l2_norm}] "
+                f"Precomputed {args.K+1} hops (dim={in_dim}) on CPU in {precompute_time:.1f}s",
+                flush=True,
+            )
             node_gate = args.model == "decoupled_ppr"
             model = DecoupledAdaptivePPR(
-                data.num_features, args.hidden_dim, dataset.num_classes, K=args.K, dropout=0.5, node_gate=node_gate
+                in_dim, args.hidden_dim, dataset.num_classes, K=args.K, dropout=0.5, node_gate=node_gate
             ).to(device)
         else:
             hop_feats = [data.x]
@@ -272,6 +280,8 @@ def main(args):
         "hidden_dim": args.hidden_dim,
         "epochs": args.epochs,
         "K": args.K if args.model.startswith("decoupled_ppr") else None,
+        "prop_mode": args.prop_mode if args.model.startswith("decoupled_ppr") else None,
+        "l2_norm": args.l2_norm if args.model.startswith("decoupled_ppr") else None,
         "precompute_time_sec": round(precompute_time, 2),
         "mean_epoch_time_sec": round(float(np.mean(epoch_times)), 3) if epoch_times else 0.0,
         "total_time_sec": round(time.time() - t_total, 2),
@@ -307,6 +317,18 @@ if __name__ == "__main__":
     parser.add_argument("--eval_every", type=int, default=5)
     parser.add_argument("--lr", type=float, default=0.003)
     parser.add_argument("--K", type=int, default=10)
+    parser.add_argument(
+        "--prop_mode",
+        type=str,
+        default="sym",
+        choices=["sym", "rw", "dual"],
+        help="离线多跳特征传播算子: sym (原版对称归一化), rw (无自环行均值 D^{-1}A), dual (双算子拼接)",
+    )
+    parser.add_argument(
+        "--l2_norm",
+        action="store_true",
+        help="启用逐跳节点级 L2 行归一化 F.normalize(p=2, dim=-1) 以消除跨度数模长偏移 (改进一)",
+    )
     parser.add_argument("--use_cs", action="store_true", help="对最优验证集预测执行 C&S 后处理")
     parser.add_argument("--save_probs", action="store_true")
     parser.add_argument("--data_root", type=str, default=os.environ.get("OGB_DATA_ROOT", os.path.join(REPO_ROOT, "data")))

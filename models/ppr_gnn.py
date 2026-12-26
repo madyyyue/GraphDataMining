@@ -43,21 +43,62 @@ class AdaptivePPRGNN(nn.Module):
         return out
 
 
-def precompute_ppr_features(x, edge_index, num_nodes, K=10):
-    """在 CPU (96核/503GiB RAM) 上离线预计算 [X, A~X, ..., A~^K X]，实测 products 仅耗时 ~9.7s"""
+def build_sym_adj(edge_index, num_nodes):
+    """带自环对称度归一化算子 A_sym = D~^{-1/2} (A + I) D~^{-1/2}"""
     adj = SparseTensor.from_edge_index(edge_index, sparse_sizes=(num_nodes, num_nodes))
     adj = adj.to_symmetric().set_diag()
     deg = adj.sum(dim=1).to(torch.float)
     deg_inv_sqrt = deg.pow(-0.5)
     deg_inv_sqrt[deg_inv_sqrt == float("inf")] = 0.0
-    adj = deg_inv_sqrt.view(-1, 1) * adj * deg_inv_sqrt.view(1, -1)
+    return deg_inv_sqrt.view(-1, 1) * adj * deg_inv_sqrt.view(1, -1)
 
-    feats = [x]
-    cur = x
-    for _ in range(K):
-        cur = adj @ cur
-        feats.append(cur)
-    return feats  # list of (K+1) tensors, each [N, F]
+
+def build_rw_adj(edge_index, num_nodes):
+    """无自环行随机游走均值算子 P_rw = D^{-1} A"""
+    adj = SparseTensor.from_edge_index(edge_index, sparse_sizes=(num_nodes, num_nodes))
+    adj = adj.to_symmetric()
+    deg = adj.sum(dim=1).to(torch.float)
+    deg_inv = deg.pow(-1.0)
+    deg_inv[deg_inv == float("inf")] = 0.0
+    return deg_inv.view(-1, 1) * adj
+
+
+def precompute_ppr_features(x, edge_index, num_nodes, K=10, prop_mode="sym", l2_norm=False):
+    """
+    在 CPU 上离线预计算多跳传播特征序列 [X^{(0)}, X^{(1)}, ..., X^{(K)}]。
+    参数:
+      - prop_mode:
+          'sym'  : 对称度归一化 A_sym = D~^{-1/2} (A + I) D~^{-1/2}（默认，兼容原版）
+          'rw'   : 无自环行均值算子 P_rw = D^{-1} A（改进一）
+          'dual' : 双算子拼接 [P_rw^k X || A_sym^k X]（改进一 SIGN 双视角）
+      - l2_norm: 是否对每一跳特征按节点行向量执行 L2 单位球归一化 F.normalize(p=2, dim=-1)，
+                 消除高连接训练节点与低连接长尾测试节点之间的跨度数模长偏移（改进一）。
+    """
+    if prop_mode in ("sym", "rw"):
+        adj = build_sym_adj(edge_index, num_nodes) if prop_mode == "sym" else build_rw_adj(edge_index, num_nodes)
+        f0 = F.normalize(x, p=2, dim=-1) if l2_norm else x
+        feats = [f0]
+        cur = x
+        for _ in range(K):
+            cur = adj @ cur
+            feats.append(F.normalize(cur, p=2, dim=-1) if l2_norm else cur)
+        return feats
+
+    if prop_mode == "dual":
+        adj_rw = build_rw_adj(edge_index, num_nodes)
+        adj_sym = build_sym_adj(edge_index, num_nodes)
+        x0 = F.normalize(x, p=2, dim=-1) if l2_norm else x
+        feats = [torch.cat([x0, x0], dim=-1)]
+        cur_rw, cur_sym = x, x
+        for _ in range(K):
+            cur_rw = adj_rw @ cur_rw
+            cur_sym = adj_sym @ cur_sym
+            f_rw = F.normalize(cur_rw, p=2, dim=-1) if l2_norm else cur_rw
+            f_sym = F.normalize(cur_sym, p=2, dim=-1) if l2_norm else cur_sym
+            feats.append(torch.cat([f_rw, f_sym], dim=-1))
+        return feats
+
+    raise ValueError(f"Unsupported prop_mode: {prop_mode}")
 
 
 class DecoupledAdaptivePPR(nn.Module):

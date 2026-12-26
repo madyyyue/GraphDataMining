@@ -1,0 +1,15 @@
+{
+  "mode": "rw_l2",
+  "seed": 1,
+  "best_epoch": 20,
+  "in_dim": 100,
+  "precompute_time_sec": 143.18,
+  "mean_epoch_time_sec": 2.095,
+  "peak_gpu_mem_gb": 4.39,
+  "train_acc": 94.9805,
+  "val_acc": 92.6074,
+  "test_acc": 79.8985,
+  "cs_auto_val_acc": 92.6201,
+  "cs_auto_test_acc": 80.7656,
+  "cs_s10_test_acc": 81.2747
+}
