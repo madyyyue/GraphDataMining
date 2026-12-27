@@ -5,6 +5,8 @@
 
 ## Key Highlights & Results
 
+- **[Dual-Graph AdaptivePPRGNN](iterations/dual_ppr/README.md)**: Shared encoder and hop weights, separate citation and cosine-weighted semantic propagation. On the Planetoid public split, the original 10-seed comparison improved CiteSeer from 71.01% to 72.46% (+3.35 points for nodes outside training components). Cora was flat (83.44% vs. 83.41%). The linked report includes per-seed results, an independent rerun and reproduction commands.
+
 - **Innovation A — Adaptive Multi-Hop PPR GNN (`AdaptivePPRGNN` & `DecoupledAdaptivePPR`)**:
   - **Cora**: Achieves **`83.42% ± 0.59%`** Test Accuracy (best overall, surpassing `GAT` 83.02% and `GCN` 81.35%), completely immune to over-smoothing at $K=20$ hops (whereas 16-layer `GCN` collapses to 24.99%).
   - **Ogbn-products**: CPU sparse precomputation + GPU-resident training features (`~0.86 GB`) achieves **18×–57.5× faster** training (`0.65–2.05 s/ep` vs. `GraphSAGE` `37.56 s/ep`) with only **`2.05 GB`** peak training VRAM; node-level attention gating improves over global weights (`77.60%` vs. `76.83%`).
