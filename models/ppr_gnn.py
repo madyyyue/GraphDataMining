@@ -126,7 +126,9 @@ class DecoupledAdaptivePPR(nn.Module):
             nn.Linear(hidden_dim, out_dim),
         )
 
-    def forward(self, hop_feats):
+    def forward(self, hop_feats, *, return_weights=False):
+        if len(hop_feats) != len(self.hop_projs):
+            raise ValueError("Expected one input per retained hop")
         # hop_feats: list of (K+1) batch tensors, each [B, in_dim]
         hs = [
             F.dropout(proj(f), p=self.dropout, training=self.training)
@@ -140,4 +142,8 @@ class DecoupledAdaptivePPR(nn.Module):
         else:
             w = F.softmax(self.hop_weights, dim=0).view(1, -1, 1)
             h = (stacked * w).sum(dim=1)
-        return self.classifier(h)
+        logits = self.classifier(h)
+        if return_weights:
+            attention = weights if self.node_gate else w.expand(stacked.size(0), -1, -1)
+            return logits, attention.squeeze(-1)
+        return logits

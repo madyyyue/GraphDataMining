@@ -9,6 +9,7 @@
   - **Cora**: Achieves **`83.42% ± 0.59%`** Test Accuracy (best overall, surpassing `GAT` 83.02% and `GCN` 81.35%), completely immune to over-smoothing at $K=20$ hops (whereas 16-layer `GCN` collapses to 24.99%).
   - **Ogbn-products**: CPU sparse precomputation + GPU-resident training features (`~0.86 GB`) achieves **18×–57.5× faster** training (`0.65–2.05 s/ep` vs. `GraphSAGE` `37.56 s/ep`) with only **`2.05 GB`** peak training VRAM; node-level attention gating improves over global weights (`77.60%` vs. `76.83%`).
   - **Iter 3 Improvement 1 (Per-Hop Node L2 Row Normalization & Row-Stochastic Operators)**: Eliminates cross-degree feature norm shift between Top-8% popular training hubs and Bottom-90% long-tail test nodes with **zero extra parameters**, boosting standalone `DecoupledAdaptivePPR` from `77.60%` to **`80.57% ± 0.10%`** (`sym_l2`, `+2.97%`, `+C&S`: **`81.44% ± 0.14%`**) and **`80.37% ± 0.28%`** (`rw_l2`, `+2.77%`), cleanly surpassing `GraphSAGE` (`79.29%`) by **+1.28%**.
+  - **[M32 + L2](iterations/iter3_m32/)** retains 11 scales through hop 32. In a matched five-seed study, test accuracy rose from 77.51% to 80.43% with row normalization and to **80.78% ± 0.19%** with wider propagation. In a separate fusion study, node gating scored 80.63% versus 80.67% for global weights. Run `python -m src.exp_m32` from the repository root.
 - **Innovation B — Structural Prior & SVD k-NN Dual-Graph Gated Fusion (`DualGraphGNN`)**:
   - Improves Cora over `GCN` by **+0.80%** (`82.15% ± 0.62%`), outperforms `GCN`/`GAT` on CiteSeer sparse leaf nodes (`deg=1`, n=367: **`67.03%`**), and demonstrates that 16D community SVD mean features (`CommMean`) recover +1.73% over high-dimensional sparse Louvain one-hot encodings.
 - **Innovation C — Symmetrically Normalized Correct & Smooth (`C&S`) & Cross-Paradigm Ensemble**:
@@ -29,6 +30,7 @@
 | `GraphSAGE` (NeighborLoader) | 93.86 ± 0.09 | 92.16 ± 0.07 | 79.29 ± 0.49 | 80.36 ± 0.39 | +1.07% | 37.56 s | 4.91 GB |
 | **`DecoupledPPR + Imp1 (rw_l2)`** | 95.18 ± 0.19 | 92.66 ± 0.10 | 80.37 ± 0.28 | 81.31 ± 0.14 | +0.94% | 2.12 s | 2.05 GB |
 | **`DecoupledPPR + Imp1 (sym_l2)`** | 95.25 ± 0.23 | **92.80 ± 0.09** | **80.57 ± 0.10** | **81.44 ± 0.14** | +0.87% | 2.05 s | 2.05 GB |
+| [DecoupledPPR + M32 + L2](iterations/iter3_m32/) | — | 92.87 ± 0.11 | **80.78 ± 0.19** | — | — | 1.60 s | 1.28 GiB (incl. validation) |
 | **`0.7 MLP + 0.3 PPR` (Ensemble)** | — | — | 71.48 ± 0.26 | **83.44 ± 0.11** | +11.96% | 0 s (zero-retrain) | 2.05 GB |
 
 ---
